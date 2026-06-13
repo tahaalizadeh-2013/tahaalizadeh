@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tahaweb | Premium Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, Tahoma, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --bg-color: #030712;
+            --card-bg: #0b1329;
+            --accent-blue: #00f0ff;
+            --accent-purple: #bd00ff;
+            --text-color: #ffffff;
+            --text-muted: #94a3b8;
+            --glow-strength: 0 0 25px rgba(0, 240, 255, 0.3);
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(189, 0, 255, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(0, 240, 255, 0.05) 0%, transparent 40%);
+            background-attachment: fixed;
+            text-align: right;
+        }
+
+        /* اصلاح تراز متن در حالت LTR */
+        html[dir="ltr"] body {
+            text-align: left;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(3, 7, 18, 0.75);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0, 240, 255, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 24px;
+        }
+
+        /* هماهنگی جهت فلکس ناوبر با جهت صفحه */
+        html[dir="ltr"] .nav-container {
+            flex-direction: row-reverse;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 900;
+            background: linear-gradient(45deg, var(--accent-blue), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: var(--glow-strength);
+            letter-spacing: 0.5px;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        html[dir="ltr"] .nav-right {
+            flex-direction: row-reverse;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-blue);
+            text-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+        }
+
+        .lang-selector {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(0, 240, 255, 0.2);
+            color: var(--text-color);
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            outline: none;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .lang-selector:hover {
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.2);
+            background: rgba(0, 240, 255, 0.05);
+        }
+
+        .lang-selector option {
+            background-color: #0b1329;
+            color: var(--text-color);
+        }
+
+        /* منوی همبرگری برای موبایل */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .menu-toggle span {
+            width: 30px;
+            height: 3px;
+            background-color: var(--text-color);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        /* بخش اصلی هیرو متمرکز */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 120px 24px 60px 24px;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(var(--accent-blue), transparent 70%);
+            opacity: 0.12;
+            top: 35%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            filter: blur(50px);
+            animation: pulseGlow 8s infinite alternate;
+            z-index: -1;
+        }
+
+        .hero-content {
+            max-width: 850px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero-tag {
+            font-size: 13px;
+            color: var(--accent-blue);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 28px;
+            font-weight: 700;
+            border: 1px solid rgba(0, 240, 255, 0.25);
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 50px;
+            background: rgba(0, 240, 255, 0.03);
+            box-shadow: inset 0 0 10px rgba(0, 240, 255, 0.05);
+        }
+
+        .hero-content h1 {
+            font-size: clamp(32px, 6vw, 60px);
+            font-weight: 800;
+            margin-bottom: 25px;
+            line-height: 1.3;
+            letter-spacing: -0.5px;
+        }
+
+        .hero-content h1 span {
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple), var(--accent-blue));
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shineText 5s linear infinite;
+            display: block;
+            margin-top: 10px;
+            font-weight: 900;
+            filter: drop-shadow(0 2px 15px rgba(0, 240, 255, 0.15));
+        }
+
+        .hero-subtitle {
+            font-size: clamp(16px, 2.5vw, 20px);
+            color: var(--text-muted);
+            line-height: 1.8;
+            margin-bottom: 40px;
+            font-weight: 400;
+        }
+
+        /* بخش مهارت‌ها و پروژه‌ها */
+        .section {
+            padding: 100px 24px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: clamp(28px, 4vw, 38px);
+            font-weight: 800;
+            margin-bottom: 60px;
+        }
+
+        .section-title span {
+            color: var(--accent-blue);
+            text-shadow: 0 0 15px rgba(0, 240, 255, 0.2);
+        }
+
+        .skills-grid, .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .skill-card, .project-card {
+            background-color: var(--card-bg);
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* تنظیم تراز متن کارت‌ها متناسب با جهت */
+        html[dir="fa"] .skill-card, html[dir="ar"] .skill-card,
+        html[dir="fa"] .project-card, html[dir="ar"] .project-card {
+            text-align: center;
+        }
+        html[dir="en"] .skill-card, html[dir="zh"] .skill-card,
+        html[dir="en"] .project-card, html[dir="zh"] .project-card {
+            text-align: center;
+        }
+
+        .skill-card::before, .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, rgba(0, 240, 255, 0.02), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .skill-card:hover, .project-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(0, 240, 255, 0.3);
+            box-shadow: 0 15px 35px rgba(0, 240, 255, 0.08);
+        }
+
+        .skill-card:hover::before, .project-card:hover::before {
+            opacity: 1;
+        }
+
+        .skill-icon, .project-icon {
+            font-size: 48px;
+            margin-bottom: 24px;
+            display: inline-block;
+            transition: transform 0.3s ease;
+        }
+
+        .skill-card:hover .skill-icon, .project-card:hover .project-icon {
+            transform: scale(1.15) rotate(5deg);
+        }
+
+        .skill-card h3, .project-card h3 {
+            margin-bottom: 14px;
+            font-size: 21px;
+            font-weight: 700;
+        }
+
+        .skill-card p, .project-card p {
+            color: var(--text-muted);
+            font-size: 14.5px;
+            line-height: 1.7;
+        }
+
+        /* بخش تماس */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 35px;
+        }
+
+        .contact-box {
+            background-color: var(--card-bg);
+            border-radius: 20px;
+            padding: 45px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            margin-bottom: 28px;
+        }
+
+        html[dir="ltr"] .info-item {
+            flex-direction: row-reverse;
+        }
+
+        .info-item:last-child { margin-bottom: 0; }
+
+        .info-icon {
+            width: 58px;
+            height: 58px;
+            background: rgba(0, 240, 255, 0.03);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: var(--accent-blue);
+            border: 1px solid rgba(0, 240, 255, 0.15);
+            box-shadow: inset 0 0 10px rgba(0, 240, 255, 0.05);
+        }
+
+        .info-text p {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .info-text h4 {
+            font-size: 17px;
+            font-weight: 700;
+            word-break: break-all;
+        }
+
+        .apps-title {
+            font-size: 19px;
+            margin-bottom: 15px;
+            color: var(--accent-blue);
+            font-weight: 700;
+        }
+
+        .apps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .app-item {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 16px;
+            border-radius: 12px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        .app-item:hover {
+            background: rgba(0, 240, 255, 0.08);
+            border-color: var(--accent-blue);
+            color: var(--accent-blue);
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.15);
+            transform: translateY(-2px);
+        }
+
+        footer {
+            text-align: center;
+            padding: 45px 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+            color: var(--text-muted);
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        /* انیمیشن‌ها */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulseGlow {
+            0% { transform: translate(-50%, -50%) scale(1); opacity: 0.1; }
+            100% { transform: translate(-50%, -50%) scale(1.2); opacity: 0.15; }
+        }
+
+        @keyframes shineText {
+            to { background-position: 200% center; }
+        }
+
+        /* سیستم ریسپانسیو کاملاً اصلاح‌شده */
+        @media (max-width: 968px) {
+            .contact-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: flex;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 73px;
+                right: -100%;
+                width: 70%;
+                height: calc(100vh - 73px);
+                background: rgba(11, 19, 41, 0.95);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                align-items: center;
+                padding-top: 50px;
+                gap: 35px;
+                transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+                border-left: 1px solid rgba(0, 240, 255, 0.1);
+            }
+
+            html[dir="ltr"] .nav-links {
+                right: auto;
+                left: -100%;
+                border-left: none;
+                border-right: 1px solid rgba(0, 240, 255, 0.1);
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            html[dir="ltr"] .nav-links.active {
+                left: 0;
+            }
+
+            .contact-box { padding: 30px; }
+            .apps-grid { grid-template-columns: repeat(2, 1fr); }
+            .hero { padding-top: 140px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo">Tahaweb</div>
+            <div class="nav-right">
+                <nav class="nav-links" id="menu-links">
+                    <a href="#home" id="nav-home">خانه</a>
+                    <a href="#skills" id="nav-skills">مهارت‌ها</a>
+                    <a href="#projects" id="nav-projects">پروژه‌ها</a>
+                    <a href="#contact" id="nav-contact">ارتباط</a>
+                </nav>
+                <select class="lang-selector" onchange="changeLanguage(this.value)">
+                    <option value="fa">فارسی</option>
+                    <option value="en">English</option>
+                    <option value="ar">العربية</option>
+                    <option value="zh">中文</option>
+                </select>
+                <div class="menu-toggle" onclick="toggleMenu()">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-tag" id="hero-tag">توسعه‌دهنده سطح ارشد</div>
+            <h1 id="hero-title">دنیای دیجیتال در دستان <span>طاها علیزاده</span></h1>
+            <p class="hero-subtitle" id="hero-desc">برنامه‌نویس خلاق پایتون، طراح و معمار وب، و متخصص گرافیک دیجیتال. متولد سال ۱۳۹۱ (2013). من ایده‌های پیچیده نرم‌افزاری را به واقعیت‌های هوشمند و برنامه‌های کاربردی تبدیل می‌کنم.</p>
+        </div>
+    </section>
+
+    <section class="section" id="skills">
+        <h2 class="section-title" id="skills-title">تخصص‌ها و <span>مهارت‌ها</span></h2>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <div class="skill-icon">🐍</div>
+                <h3 id="sk1-t">پایتون کار (Python Pro)</h3>
+                <p id="sk1-d">تسلط کامل بر پایتون، توسعه اسکریپت‌های اتوماسیون و ساخت برنامه‌های دسکتاپ مدرن با CustomTkinter.</p>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon">🌐</div>
+                <h3 id="sk2-t">طراحی وب (Web Design)</h3>
+                <p id="sk2-d">طراحی و کدنویسی فرانت‌اند پیشرفته، خلق رابط‌های کاربری واکنش‌گرا، شیک و فوق‌العاده سریع.</p>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon">🎨</div>
+                <h3 id="sk3-t">هنر گرافیک (Graphics)</h3>
+                <p id="sk3-d">خلق هویت بصری، پوسته‌های تاریک نئونی، آیکون‌های اختصاصی و استایل‌های حرفه‌ای گیمینگ.</p>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon">🖥️</div>
+                <h3 id="sk4-t">معماری نرم‌افزار</h3>
+                <p id="sk4-d">نوشتن کدهای بهینه، دیباگ تخصصی خطاهای سیستمی و تبدیل اسکریپت‌ها به فایل‌های اجرایی مستقل.</p>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon">🕹️</div>
+                <h3 id="sk5-t">توسعه ابزار گیمینگ</h3>
+                <p id="sk5-d">طراحی و ساخت کاربردی‌ترین رابط‌ها و کانفیگ‌های اختصاصی برای کلاینت‌ها و لانچرهای بازی.</p>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon">⚡</div>
+                <h3 id="sk6-t">بهینه‌سازی کدهای UI</h3>
+                <p id="sk6-d">طراحی محیط‌های مینیمال با بالاترین سرعت پاسخگویی و هماهنگی کامل بین گرافیک و منطق برنامه.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="projects">
+        <h2 class="section-title" id="projects-title">پروژه‌های <span>برجسته</span></h2>
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-icon">💎</div>
+                <h3 id="pj1-t">لانچر اختصاصی بازی (Blue Launcher)</h3>
+                <p id="pj1-d">یک لانچر گیمینگ شخصی‌سازی‌شده و فوق‌العاده مدرن با مدیریت هوشمند حافظه رم (RAM)، رابط گرافیکی تاریک نئونی و کامپوننت‌های اختصاصی پایتون.</p>
+            </div>
+            <div class="project-card">
+                <div class="project-icon">📊</div>
+                <h3 id="pj2-t">سیستم حسابداری هوشمند</h3>
+                <p id="pj2-d">نرم‌افزار مستقل دسکتاپ بر پایه پایتون جهت محاسبات مالی با رابط کاربری روان، بهینه و مینیمال بدون افت سرعت.</p>
+            </div>
+            <div class="project-card">
+                <div class="project-icon">✨</div>
+                <h3 id="pj3-t">پلتفرم شخصی Tahaweb</h3>
+                <p id="pj3-d">توسعه پورتفولیوی چندزبانه پریمیوم با معماری واکنش‌گرا و مدرن‌ترین متدهای CSS و جاوااسکریپت خالص.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="contact">
+        <div class="contact-grid">
+            <div class="contact-box">
+                <div class="info-item">
+                    <div class="info-icon">📧</div>
+                    <div class="info-text">
+                        <p id="c-mail">آدرس ایمیل مستقیم</p>
+                        <h4>tahaalizadeh2013@gmail.com</h4>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon">📞</div>
+                    <div class="info-text">
+                        <p id="c-phone">شماره تماس رسمی</p>
+                        <h4>09035131365</h4>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon">📅</div>
+                    <div class="info-text">
+                        <p id="c-age">سن و سال تولد</p>
+                        <h4 id="c-age-val">۱۳ سال (۱۳۹۱ / 2013)</h4>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-box">
+                <div class="apps-title" id="apps-title">وضعیت فعال بودن در پیام‌رسان‌ها:</div>
+                <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 20px;" id="apps-desc">این شماره تلفن در پلتفرم‌های زیر کاملاً فعال و در دسترس است:</p>
+                <div class="apps-grid">
+                    <div class="app-item">روبیکا</div>
+                    <div class="app-item">شاد</div>
+                    <div class="app-item">ایتا</div>
+                    <div class="app-item">تلگرام</div>
+                    <div class="app-item">بله</div>
+                    <div class="app-item">سروش</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p id="footer-text">© 2026 Tahaweb. تمامی حقوق برای طاها علیزاده محفوظ است.</p>
+    </footer>
+
+    <script>
+        const translations = {
+            fa: {
+                dir: "rtl",
+                "nav-home": "خانه", "nav-skills": "مهارت‌ها", "nav-projects": "پروژه‌ها", "nav-contact": "ارتباط",
+                "hero-tag": "توسعه‌دهنده سطح ارشد",
+                "hero-title": "دنیای دیجیتال در دستان <span>طاها علیزاده</span>",
+                "hero-desc": "برنامه‌نویس خلاق پایتون، طراح و معمار وب، و متخصص گرافیک دیجیتال. متولد سال ۱۳۹۱ (2013). من ایده‌های پیچیده نرم‌افزاری را به واقعیت‌های هوشمند و برنامه‌های کاربردی تبدیل می‌کنم.",
+                "skills-title": "تخصص‌ها و <span>مهارت‌ها</span>",
+                "projects-title": "پروژه‌های <span>برجسته</span>",
+                "sk1-t": "پایتون کار (Python Pro)", "sk1-d": "تسلط کامل بر پایتون، توسعه اسکریپت‌های اتوماسیون و ساخت برنامه‌های دسکتاپ مدرن با CustomTkinter.",
+                "sk2-t": "طراحی وب (Web Design)", "sk2-d": "طراحی و کدنویسی فرانت‌اند پیشرفته، خلق رابط‌های کاربری واکنش‌گرا، شیک و فوق‌العاده سریع.",
+                "sk3-t": "هنر گرافیک (Graphics)", "sk3-d": "خلق هویت بصری، پوسته‌های تاریک نئونی، آیکون‌های اختصاصی و استایل‌های حرفه‌ای گیمینگ.",
+                "sk4-t": "معماری نرم‌افزار", "sk4-d": "نوشتن کدهای بهینه، دیباگ تخصصی خطاهای سیستمی و تبدیل اسکریپت‌ها به فایل‌های اجرایی مستقل.",
+                "sk5-t": "توسعه ابزار گیمینگ", "sk5-d": "طراحی و ساخت کاربردی‌ترین رابط‌ها و کانفیگ‌های اختصاصی برای کلاینت‌ها و لانچرهای بازی.",
+                "sk6-t": "بهینه‌سازی کدهای UI", "sk6-d": "طراحی محیط‌های مینیمال با بالاترین سرعت پاسخگویی و هماهنگی کامل بین گرافیک و منطق برنامه.",
+                "pj1-t": "لانچر اختصاصی بازی (Blue Launcher)", "pj1-d": "یک لانچر گیمینگ شخصی‌سازی‌شده و فوق‌العاده مدرن با مدیریت هوشمند حافظه رم (RAM)، رابط گرافیکی تاریک نئونی و کامپوننت‌های اختصاصی پایتون.",
+                "pj2-t": "سیستم حسابداری هوشمند", "pj2-d": "نرم‌افزار مستقل دسکتاپ بر پایه پایتون جهت محاسبات مالی با رابط کاربری روان، بهینه و مینیمال بدون افت سرعت.",
+                "pj3-t": "پلتفرم شخصی Tahaweb", "pj3-d": "توسعه پورتفولیوی چندزبانه پریمیوم با معماری واکنش‌گرا و مدرن‌ترین متدهای CSS و جاوااسکریپت خالص.",
+                "c-mail": "آدرس ایمیل مستقیم", "c-phone": "شماره تماس رسمی", "c-age": "سن و سال تولد", "c-age-val": "۱۳ سال (۱۳۹۱ / 2013)",
+                "apps-title": "وضعیت فعال بودن در پیام‌رسان‌ها:", "apps-desc": "این شماره تلفن در پلتفرم‌های زیر کاملاً فعال و در دسترس است:",
+                "footer-text": "© 2026 Tahaweb. تمامی حقوق برای طاها علیزاده محفوظ است.",
+                apps: ["روبیکا", "شاد", "ایتا", "تلگرام", "بله", "سروش"]
+            },
+            en: {
+                dir: "ltr",
+                "nav-home": "Home", "nav-skills": "Skills", "nav-projects": "Projects", "nav-contact": "Contact",
+                "hero-tag": "Senior Level Developer",
+                "hero-title": "The Digital World In Hands of <span>Taha Alizadeh</span>",
+                "hero-desc": "Creative Python programmer, web designer & architect, and digital graphics specialist. Born in 2013. I turn complex software ideas into smart realities and functional desktop applications.",
+                "skills-title": "Specialties & <span>Skills</span>",
+                "projects-title": "Featured <span>Projects</span>",
+                "sk1-t": "Python Developer", "sk1-d": "Full mastery of Python, developing automation scripts, and building modern desktop apps using CustomTkinter.",
+                "sk2-t": "Web Design", "sk2-d": "Advanced front-end design and coding, creating responsive, stylish, and ultra-fast user interfaces.",
+                "sk3-t": "Graphic Art", "sk3-d": "Creating visual identities, dark neon themes, custom icons, and professional gaming styles.",
+                "sk4-t": "Software Architecture", "sk4-d": "Writing optimized code, expert debugging of system errors, and converting scripts into independent executables.",
+                "sk5-t": "Gaming Tools Dev", "sk5-d": "Designing and building the most functional custom interfaces and configurations for game clients and launchers.",
+                "sk6-t": "UI Code Optimization", "sk6-d": "Designing minimal environments with maximum responsiveness and perfect harmony between graphics and program logic.",
+                "pj1-t": "Custom Game Launcher (Blue Launcher)", "pj1-d": "A highly customized and ultra-modern gaming launcher with smart RAM management, dark neon GUI, and custom Python components.",
+                "pj2-t": "Smart Accounting System", "pj2-d": "Python-based standalone desktop application for financial calculations with a fluid, optimized, and minimal lag-free UI.",
+                "pj3-t": "Tahaweb Personal Platform", "pj3-d": "Premium multi-language portfolio development with responsive architecture and state-of-the-art pure CSS/JS methods.",
+                "c-mail": "Direct Email Address", "c-phone": "Official Phone Number", "c-age": "Age & Birth Year", "c-age-val": "13 Years Old (2013 / 1391)",
+                "apps-title": "Availability on Messengers:", "apps-desc": "This phone number is fully active and reachable on the following platforms:",
+                "footer-text": "© 2026 Tahaweb. All Rights Reserved For Taha Alizadeh.",
+                apps: ["Rubika", "Shad", "Eitaa", "Telegram", "Bale", "Soroush"]
+            },
+            ar: {
+                dir: "rtl",
+                "nav-home": "الرئيسية", "nav-skills": "المهارات", "nav-projects": "المشاريع", "nav-contact": "الاتصال",
+                "hero-tag": "مطور ذو مستوى رفيع",
+                "hero-title": "العالم الرقمي بين يدي <span>طه علي زاده</span>",
+                "hero-desc": "مطور بايثون مبدع، ومصمم ومهندس ويب، ومتخصص في الجرافيك الرقمي. من مواليد عام 2013. أحول الأفكار البرمجية المعقدة إلى حقائق ذكية وتطبيقات سطح مكتب متطورة.",
+                "skills-title": "التخصصات و<span>المهارات</span>",
+                "projects-title": "المشاريع <span>المميزة</span>",
+                "sk1-t": "مطور بايثون محترف", "sk1-d": "إتقان تام للغة بايثون، وتطوير البرامج النصية للأتمتة وبناء تطبيقات سطح المكتب الحديثة باستخدام CustomTkinter.",
+                "sk2-t": "تصميم المواقع", "sk2-d": "تصميم وبرمجة الواجهات الأمامية المتقدمة، وإنشاء واجهات مستخدم متجاوبة، أنيقة وسريعة للغاية.",
+                "sk3-t": "فن الجرافيك", "sk3-d": "إنشاء الهويات البصرية، وثيمات النيون المظلمة، والأيقونات المخصصة، وأنماط الألعاب الاحترافية.",
+                "sk4-t": "هندسة البرمجيات", "sk4-d": "كتابة أكواد برمجية محسنة، واستكشاف الأخطاء البرمجية وإصلاحها، وتحويل السكريبتات إلى ملفات تنفيذية مستقلة.",
+                "sk5-t": "تطوير أدوات الألعاب", "sk5-d": "تصميم وبناء الواجهات والإعدادات المخصصة الأكثر فاعلية لمشغلات الألعاب والعملاء.",
+                "sk6-t": "تحسين أكواد واجهة المستخدم", "sk6-d": "تصميم بيئات برمجية بسيطة بأعلى سرعة استجابة وتناغم تام بين الجرافيك ومنطق البرنامج.",
+                "pj1-t": "مشغل ألعاب مخصص (Blue Launcher)", "pj1-d": "مشغل ألعاب مخصص للغاية ومحدث مع إدارة ذكية لذاكرة الوصول العشوائي (RAM)، وواجهة مستخدم نيون مظلمة، ومكونات بايثون مخصصة.",
+                "pj2-t": "نظام المحاسبة الذكي", "pj2-d": "تطبيق سطح مكتب مستقل يعتمد على بايثون للحسابات المالية مع واجهة مستخدم سلسة ومحسنة وخالية من التأخير.",
+                "pj3-t": "منصة طه ويب الشخصية", "pj3-d": "تطوير محفظة أعمال متميزة متعددة اللغات مع بنية متجاوبة وأحدث أساليب CSS/JS النقية.",
+                "c-mail": "البريد الإلكتروني المباشر", "c-phone": "رقم الهاتف الرسمي", "c-age": "العمر وسنة الميلاد", "c-age-val": "١٣ عاماً (2013 / ١٣٩١)",
+                "apps-title": "حالة النشاط في تطبيقات المراسلة:", "apps-desc": "رقم الهاتف هذا نشط ومتاح تماماً على المنصات التالية:",
+                "footer-text": "© 2026 Tahaweb. جميع الحقوق محفوظة لـ طه علي زاده.",
+                apps: ["روبیکا", "شاد", "إيتا", "تليجرام", "بله", "سروش"]
+            },
+            zh: {
+                dir: "ltr",
+                "nav-home": "首页", "nav-skills": "技能", "nav-projects": "项目清单", "nav-contact": "联系方式",
+                "hero-tag": "高级软件开发人员",
+                "hero-title": "掌控在 <span>Taha Alizadeh</span> 手中的数字世界",
+                "hero-desc": "富有创造力的 Python 程序员、网页设计师兼架构师，以及数字图形专家。出生于 2013 年。我将复杂的软件构想转化为智能现实和高效的桌面应用程序。",
+                "skills-title": "核心领域与 <span>专业技能</span>",
+                "projects-title": "杰出 <span>项目</span>",
+                "sk1-t": "Python 专家", "sk1-d": "全面精通 Python 语言，开发自动化脚本，并使用 CustomTkinter 构建现代桌面应用程序。",
+                "sk2-t": "网页设计", "sk2-d": "先进的前端设计与编码，打造响应式、时尚且极速的用户界面。",
+                "sk3-t": "图形艺术", "sk3-d": "创造独具特色的视觉身份、暗黑霓虹主题、定制图标和专业的游戏美学风格。",
+                "sk4-t": "软件架构", "sk4-d": "编写优化代码，专业调试系统错误，并将脚本转换为独立的、可执行的应用程序。",
+                "sk5-t": "游戏工具开发", "sk5-d": "为游戏客户端和启动器设计并构建最具功能性的自定义界面和专属配置。",
+                "sk6-t": "UI 代码优化", "sk6-d": "设计最极简的环境，实现最高响应速度，并在图形与程序逻辑之间达成完美和谐。",
+                "pj1-t": "专属游戏启动器 (Blue Launcher)", "pj1-d": "高度定制且极具现代感的专属游戏启动器，具备智能内存管理、暗黑霓虹界面与专属 Python 组件。",
+                "pj2-t": "智能财务管理系统", "pj2-d": "基于 Python 开发 ponder 级独立桌面应用，保障流畅、高效、无卡顿的极简财务计算体验。",
+                "pj3-t": "Tahaweb 个人专属平台", "pj3-d": "运用前沿的原生 CSS/JS 技术开发的多语言高端响应式个人作品集网站。",
+                "c-mail": "电子邮箱", "c-phone": "官方电话", "c-age": "年龄与出生年份", "c-age-val": "13 岁 (2013 年 / 1391)",
+                "apps-title": "社交软件在线状态：", "apps-desc": "此电话号码在以下即时通讯平台上完全激活并可取得联系：",
+                "footer-text": "© 2026 Tahaweb. Taha Alizadeh 版权所有。",
+                apps: ["Rubika", "Shad", "Eitaa", "Telegram", "Bale", "Soroush"]
+            }
+        };
+
+        function changeLanguage(lang) {
+            const data = translations[lang];
+            
+            document.documentElement.dir = data.dir;
+            document.documentElement.lang = lang;
+
+            // به روز رسانی اتوماتیک دایرکشن بدنه برای تراز متون
+            if (data.dir === "ltr") {
+                document.body.style.textAlign = "left";
+            } else {
+                document.body.style.textAlign = "right";
+            }
+
+            for (let key in data) {
+                if (key !== "dir" && key !== "apps") {
+                    const element = document.getElementById(key);
+                    if (element) {
+                        element.innerHTML = data[key];
+                    }
+                }
+            }
+
+            const appElements = document.querySelectorAll('.app-item');
+            appElements.forEach((el, index) => {
+                if(data.apps[index]) {
+                    el.textContent = data.apps[index];
+                }
+            });
+
+            // بستن منوی موبایل بعد از تغییر زبان
+            document.getElementById('menu-links').classList.remove('active');
+        }
+
+        function toggleMenu() {
+            const menu = document.getElementById('menu-links');
+            menu.classList.toggle('active');
+        }
+    </script>
+</body>
+</html>
